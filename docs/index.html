@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>车车绘本 · 制作手记</title>
+<meta name="description" content="给 20 个月的孩子做三本绘本：分镜、角色表、画风、排版与打印的方法。">
+<meta property="og:title" content="车车绘本 · 制作手记">
+<meta property="og:description" content="一本给 20 个月孩子的绘本，是怎么做出来的。">
+<meta property="og:type" content="article">
+<style>
+/* 基础 tokens（与 editorial.css 兼容，作为兜底） */
+:root{
+  --bg:#fbf9f4; --card:#fffdf9; --card2:#f7f3ea;
+  --text:#1a1714; --muted:#5c554c; --sub:#8c8478;
+  --line:#e3dccf; --line2:#efe9dd;
+  --brand:#9a3412; --brand-soft:#f8ede5; --brand-line:#e6cebf;
+  --cheap:#3f6a3c; --dear:#9a3412;
+  --warn:#92600a; --warn-soft:#fbf3e2; --warn-line:#e8d5ab;
+  --radius:0px;
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Courier New",monospace;
+}
+html[data-theme="dark"]{
+  --bg:#14110e; --card:#1a1613; --card2:#201b17;
+  --text:#ece5dc; --muted:#a89d90; --sub:#7d7367;
+  --line:#332b24; --line2:#271f1a;
+  --brand:#e08b5c; --brand-soft:#2a1a12; --brand-line:#4a2c1c;
+  --cheap:#7ba86f; --dear:#e08b5c;
+  --warn:#e0b35c; --warn-soft:#2a2114; --warn-line:#4a3a17;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:var(--sans); background:var(--bg); color:var(--text);
+  line-height:1.72; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* header */
+header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.hd{display:flex;align-items:center;justify-content:space-between;height:56px;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{
+  width:30px;height:30px;border:1px solid var(--brand-line);color:var(--brand);
+  display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;
+  font-family:var(--serif);
+}
+.logo h1{font-family:var(--serif);font-size:16px;font-weight:500;letter-spacing:-.2px;white-space:nowrap}
+.logo p{font-size:11px;color:var(--sub);white-space:nowrap}
+.hd-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.stamp{font-size:11.5px;color:var(--sub);text-align:right;line-height:1.35}
+.icon-btn{
+  width:32px;height:32px;border:1px solid var(--line);background:transparent;color:var(--muted);
+  cursor:pointer;font-size:14px;line-height:1;
+}
+.icon-btn:hover{color:var(--text);border-color:var(--sub)}
+
+/* hero */
+.hero{padding:34px 0 26px;border-bottom:1px solid var(--line)}
+.tagline{
+  display:inline-block;font-size:10.5px;letter-spacing:.08em;color:var(--brand);
+  border:1px solid var(--brand-line);padding:2px 8px;margin-bottom:14px;
+}
+.hero h2{
+  font-family:var(--serif);font-size:32px;font-weight:500;line-height:1.3;
+  letter-spacing:-.4px;max-width:22ch;
+}
+.hero h2 em{font-style:italic;color:var(--brand)}
+.hero .lead{font-size:14px;color:var(--muted);margin-top:14px;max-width:60ch}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:24px;border-top:1px solid var(--line)}
+.kpi{padding:13px 0 0}
+.kpi+.kpi{border-left:1px solid var(--line);padding-left:18px}
+.kpi .k{font-size:10.5px;color:var(--sub);letter-spacing:.05em}
+.kpi .v{font-family:var(--serif);font-size:26px;font-weight:500;letter-spacing:-.5px;line-height:1.25}
+.kpi .s{font-size:10.5px;color:var(--sub)}
+
+/* layout */
+.layout{display:grid;grid-template-columns:224px minmax(0,1fr);gap:46px;padding:32px 0 10px}
+nav.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;padding-bottom:20px}
+nav.toc .t{font-size:10.5px;color:var(--sub);letter-spacing:.07em;margin-bottom:9px}
+nav.toc a{
+  display:block;font-size:12.5px;color:var(--muted);text-decoration:none;
+  padding:3px 0 3px 10px;border-left:1px solid var(--line2);line-height:1.5;
+}
+nav.toc a:hover{color:var(--brand);border-left-color:var(--brand)}
+nav.toc a.lv3{padding-left:22px;font-size:12px;color:var(--sub)}
+nav.toc a.on{color:var(--brand);border-left-color:var(--brand);font-weight:600}
+
+/* article */
+article{min-width:0;padding-bottom:40px}
+article h1{display:none}
+article h2{
+  font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:-.2px;
+  margin:38px 0 12px;padding-top:14px;border-top:1px solid var(--line);
+}
+article h2:first-child{margin-top:0;padding-top:0;border-top:none}
+article h3{font-size:15px;font-weight:650;margin:24px 0 8px;letter-spacing:-.1px}
+article h4{font-size:13.5px;font-weight:650;margin:18px 0 6px;color:var(--muted)}
+article p{margin:11px 0;font-size:14px}
+article strong{font-weight:650}
+article em{font-style:italic}
+article a{color:var(--brand);text-decoration:none;border-bottom:1px solid var(--brand-line)}
+article a:hover{border-bottom-color:var(--brand)}
+article ul,article ol{margin:11px 0 11px 22px;font-size:14px}
+article li{margin:4px 0}
+article blockquote{
+  margin:14px 0;padding:10px 16px;border-left:3px solid var(--brand-line);
+  background:var(--card2);color:var(--muted);font-size:13.5px;
+}
+article blockquote p{margin:0}
+article code{
+  font-family:var(--mono);font-size:12.5px;background:var(--card2);
+  padding:1px 5px;border:1px solid var(--line2);
+}
+article pre{
+  background:var(--card2);border:1px solid var(--line2);padding:12px 14px;
+  overflow:auto;margin:14px 0;
+}
+article pre code{border:none;background:none;padding:0;font-size:12.5px;line-height:1.7}
+article hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+article table{
+  width:100%;border-collapse:collapse;margin:16px 0;font-size:12.5px;
+  display:block;overflow-x:auto;white-space:nowrap;
+}
+article thead th{
+  text-align:left;font-weight:650;color:var(--muted);font-size:11px;
+  letter-spacing:.03em;border-bottom:1px solid var(--text);padding:7px 12px 7px 0;
+}
+article tbody td{border-bottom:1px solid var(--line2);padding:7px 12px 7px 0;vertical-align:top}
+article tbody tr:hover{background:var(--card2)}
+
+/* footer */
+.foot{margin-top:40px;padding:18px 0 30px;border-top:1px solid var(--line);font-size:11.5px;color:var(--sub);line-height:1.8}
+.foot b{color:var(--muted);font-weight:600}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;gap:0}
+  nav.toc{position:static;max-height:none;border-bottom:1px solid var(--line);margin-bottom:18px}
+  nav.toc .t{margin-top:4px}
+  .hero h2{font-size:24px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi:nth-child(3){border-left:none;padding-left:0}
+  article table{white-space:normal}
+}
+</style>
+<!-- 统一主题：构建时内联 -->
+<style>
+/* ============================================================================
+   Editorial · 全站统一主题（跨项目复用）
+   ----------------------------------------------------------------------------
+   参考：Stripe Press / 严肃财经媒体的数据版式
+   判决：衬线标题 + 暖纸底 + hairline 分隔 + 无框无影 + 砖红唯一强调
+
+   【使用方式】
+     在页面 head 末尾引用：link rel="stylesheet" href="themes/editorial.css"
+     （即排在页面基础 style **之后**，否则布局规则被基础样式覆盖，
+     会出现"配色生效、布局没生效"的半生效现象）
+     构建单文件时由 build_demo.py 内联替换。
+
+   【只改 tokens，不改结构】
+     结构（栅格、卡片布局）在页面基础样式里；本文件负责皮肤与排版。
+     新站点直接抄本文件，不要 fork 出第二份。
+
+   【核心 tokens】
+     底色  --bg #fbf9f4（暖纸）      --card #fffdf9      --card2 #f7f3ea
+     文字  --text #1a1714            --muted #5c554c     --sub #8c8478
+     分隔  --line #e3dccf            --line2 #efe9dd     （全部 1px hairline）
+     强调  --brand #9a3412（砖红）   --brand-soft #f8ede5 --brand-line #e6cebf
+     涨跌  --cheap #3f6a3c           --dear #9a3412
+     字体  --chart-font: Georgia / Times New Roman / Songti SC  ← 图表也跟随
+     形状  --radius: 0px             --shadow: none      （零圆角、零投影）
+
+   【本主题接管的组件】
+     header 底边        .logo h1 / .logo-badge          .hero h2（衬线 27px）
+     .kpis / .kpi       （无框、左 hairline 竖分）       .dist
+     .caliber           （透明底 + 左 3px 砖红）
+     .chip              （下划线条目式，选中砖红下划线）  .search input / .sel
+     .grid / .card      （三栏报纸式，底部 hairline）     .nm（衬线品名）
+     .badge             （透明底 + 1px 描边）            .price .n（衬线数字）
+     .qbars .dot        （圆点刻度，0% 也可见）
+     .tag               （透明底 + 1px 描边）
+     .modal / .mhd / .mkpi / .loc*                      .foot
+
+   【与样式相关的坑】
+     1) 选择器必须写 html[data-theme="light"], html[data-theme="dark"]
+        才有 (0,1,1) 特异性，压得过基础样式的 :root (0,1,0)。
+     2) 主题里的 <link> 若写在基础 <style> 之前，只会生效变量、不生效布局。
+     3) 图表颜色由页面读 CSS 变量（--brand/--line/--sub/--text/--line2），
+        所以换主题不必改 JS；新增图表时也照此办理。
+   ============================================================================ */
+html[data-theme="light"],
+html[data-theme="dark"] {
+  --radius: 0px;
+  --radius-sm: 0px;
+  --shadow: none;
+  --shadow-lg: none;
+  --bg: #fbf9f4;
+  --card: #fffdf9;
+  --card2: #f7f3ea;
+  --text: #1a1714;
+  --muted: #5c554c;
+  --sub: #8c8478;
+  --line: #e3dccf;
+  --line2: #efe9dd;
+  --brand: #9a3412;
+  --brand-soft: #f8ede5;
+  --brand-line: #e6cebf;
+  --cheap: #3f6a3c;
+  --cheap-soft: #eef3ec;
+  --dear: #9a3412;
+  --dear-soft: #f8ede5;
+  --warn: #92600a;
+  --warn-soft: #fbf3e2;
+  --warn-line: #e8d5ab;
+  --chart-font: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
+}
+
+/* 暗色token 必须单独定义：上面那个 combined 选择器给的是浅色值，
+   若不补这一块，会把浅色强加到 dark 主题上（表现为"点切换没反应"），
+   因为两者特异性相同、主题样式位置更靠后，会压住页面自带的 dark 块。 */
+html[data-theme="dark"] {
+  --bg: #14110e;
+  --card: #1a1613;
+  --card2: #201b17;
+  --text: #ece5dc;
+  --muted: #a89d90;
+  --sub: #7d7367;
+  --line: #332b24;
+  --line2: #271f1a;
+  --brand: #e08b5c;
+  --brand-soft: #2a1a12;
+  --brand-line: #4a2c1c;
+  --cheap: #7ba86f;
+  --cheap-soft: #12210f;
+  --dear: #e08b5c;
+  --dear-soft: #2a1a12;
+  --warn: #e0b35c;
+  --warn-soft: #2a2114;
+  --warn-line: #4a3a17;
+}
+
+body { font-size: 14px; }
+header { background: var(--bg); border-bottom: 1px solid var(--line); }
+.logo h1 { font-family: Georgia, "Times New Roman", "Songti SC", serif; font-size: 17px; font-weight: 500; }
+.logo-badge { background: transparent; color: var(--brand); border: 1px solid var(--brand-line); border-radius: 0; }
+
+.hero { grid-template-columns: 1.45fr .55fr; padding-top: 34px; }
+.hero h2 {
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-size: 27px; font-weight: 500; line-height: 1.34; letter-spacing: -.2px;
+}
+.hero h2 em { color: var(--brand); font-style: italic; }
+.hero .lead { font-size: 13.5px; line-height: 1.75; color: var(--muted); max-width: 58ch; }
+
+.kpis { gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 22px; }
+.kpi { border: none; border-radius: 0; background: transparent; padding: 14px 0 14px 0; box-shadow: none; }
+.kpi + .kpi { border-left: 1px solid var(--line); padding-left: 18px; }
+.kpi .k { font-size: 11px; letter-spacing: .04em; color: var(--sub); }
+.kpi .v {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px; font-weight: 400; letter-spacing: -.5px;
+}
+.kpi .s { font-size: 10.5px; }
+
+.dist { border: 1px solid var(--line); border-radius: 0; background: transparent; box-shadow: none; }
+.dist .t { font-size: 11px; letter-spacing: .04em; }
+
+.caliber { border-radius: 0; background: transparent; border: 1px solid var(--line); border-left: 3px solid var(--brand); color: var(--muted); }
+.caliber.ok { background: transparent; border-color: var(--line); border-left-color: var(--brand); color: var(--muted); }
+.caliber b { color: var(--text); }
+
+.toolbar { background: var(--bg); border-bottom: 1px solid var(--line); }
+.chip { border-radius: 0; border: none; border-bottom: 2px solid transparent; background: transparent; padding: 6px 8px; color: var(--muted); }
+.chip:hover { color: var(--text); border-color: var(--line); }
+.chip.on { background: transparent; border-bottom-color: var(--brand); color: var(--brand); font-weight: 600; }
+.chip .n { opacity: .55; }
+.search input, .sel { border-radius: 0; background: transparent; border: 1px solid var(--line); }
+
+/* 卡片改成报纸式竖列（hairline 分隔），避免四列网格的错位 */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 0 30px;
+  border-top: 1px solid var(--line);
+}
+.card {
+  border: none; border-radius: 0; border-bottom: 1px solid var(--line);
+  background: transparent; box-shadow: none;
+  padding: 17px 0 15px; display: block;
+}
+.card:hover { transform: none; box-shadow: none; background: var(--card2); }
+.card .edge { display: none; }
+.card .top { margin-bottom: 8px; }
+.card .top > .badge {
+  display: inline-block; margin-top: 6px; background: transparent;
+  border: 1px solid currentColor; border-radius: 0; padding: 0 5px; font-size: 9.5px; font-weight: 500;
+}
+.nm { font-family: Georgia, "Times New Roman", "Songti SC", serif; font-size: 17px; font-weight: 500; }
+.meta { font-size: 10.5px; }
+.price { margin-bottom: 2px; }
+.price .n { font-family: Georgia, "Times New Roman", serif; font-size: 22px; font-weight: 400; }
+.act { margin: 8px 0; font-size: 12px; }
+.act .m { font-weight: 700; }
+.qbars { margin: 0; padding: 8px 0 0; border-top: 1px solid var(--line2); gap: 4px; }
+.qb .l { width: 48px; font-size: 10px; }
+.qb .track { height: 2px; }
+.qb .dot { width: 7px; height: 7px; top: -3px; border-radius: 50%; border: none; }
+.tags { margin-top: 8px; justify-content: flex-start; }
+.tag { background: transparent; border: 1px solid var(--line); border-radius: 0; color: var(--sub); font-size: 9px; }
+
+.modal { border-radius: 0; border: 1px solid var(--line); background: var(--bg); }
+.mhd { border-bottom: 1px solid var(--line); background: var(--bg); }
+.mhd h3 { font-family: Georgia, "Times New Roman", serif; font-size: 21px; font-weight: 500; }
+.mkpi div { border-radius: 0; background: transparent; border: none; border-left: 1px solid var(--line); }
+.mkpi div:first-child { border-left: none; }
+.mkpi .v { font-family: Georgia, "Times New Roman", serif; font-size: 21px; font-weight: 400; }
+.locrow input { border-radius: 0; background: transparent; }
+.locrow button { border-radius: 0; }
+.locnote { border-radius: 0; border-left: 3px solid var(--warn); }
+.foot { border-top: 1px solid var(--line); }
+
+@media (max-width: 980px) {
+  .card { grid-template-columns: 1fr; gap: 8px; }
+  .tags { justify-content: flex-start; }
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <div class="logo">
+      <div class="mark">绘</div>
+      <div>
+        <h1>车车绘本 · 制作手记</h1>
+        <p>3 本 · 45 页 · 153 张图</p>
+      </div>
+    </div>
+    <div class="hd-right">
+      <div class="stamp" id="stamp">2026-12 · 制作方法</div>
+      <button class="icon-btn" id="themeBtn" title="切换深浅色">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="tagline">方法 / 过程</div>
+    <h2>给 20 个月的孩子，<em>做三本绘本</em>。</h2>
+    <p class="lead">
+      这份文档说明：做过什么、证明了什么、为什么停，以及还剩下什么值得复用。
+      不是复盘检讨，是一次可核验的结项。
+    </p>
+    <div class="kpis">
+      <div class="kpi"><div class="k">绘本</div><div class="v">3 本</div><div class="s">45 页</div></div>
+      <div class="kpi"><div class="k">分镜</div><div class="v">3 份</div><div class="s">每页 + 来源分级</div></div>
+      <div class="kpi"><div class="k">角色表</div><div class="v">1 张</div><div class="s">跨 3 本一致</div></div>
+      <div class="kpi"><div class="k">打印 PDF</div><div class="v">4 份</div><div class="s">300×200mm</div></div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <nav class="toc" id="toc"><div class="t">目录</div><a href="#sec-1">先看产出</a>
+<a href="#sec-2">一、先写「耳朵能接住的东西」</a>
+<a href="#sec-3">二、角色先定死，再画 45 页</a>
+<a href="#sec-4">三、画风迭代三次：越改越&quot;像车&quot;</a>
+<a href="#sec-5">四、排版是最后一道，也是能不能印出来的关键</a>
+<a href="#sec-6">五、踩过的 5 个坑</a>
+<a href="#sec-7">六、这套方法可以怎么复用</a>
+<a href="#sec-8">七、边界（必须说清楚）</a></nav>
+    <article id="doc"><h1>给 20 个月的孩子，做三本绘本</h1>
+<blockquote>
+<p>车车绘本 · 制作手记
+2026-10 · 家庭自制 —— <strong>本页只讲方法，不提供整书下载</strong></p>
+</blockquote>
+<hr />
+<h2 id="sec-1">先看产出</h2>
+<table>
+<thead>
+<tr>
+<th>产出</th>
+<th>数字</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>绘本</td>
+<td><strong>3 本</strong>（18 / 10 / 17 页，共 45 页）</td>
+</tr>
+<tr>
+<td>分镜脚本</td>
+<td><strong>3 份</strong>：每页的朗读稿、画面、设计意图</td>
+</tr>
+<tr>
+<td>角色表</td>
+<td><strong>1 张</strong>：4 个角色，跨 3 本书保持一致</td>
+</tr>
+<tr>
+<td>画风迭代</td>
+<td><strong>3 次</strong>（v1 卡通 → v2 贴近原作 → v3 写实）</td>
+</tr>
+<tr>
+<td>打印版</td>
+<td><strong>4 份 PDF</strong>（300 × 200 mm 横版）</td>
+</tr>
+<tr>
+<td>图片</td>
+<td><strong>153 张</strong>（生成图、过程稿、参考图）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>三本书</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>书</th>
+<th>页数</th>
+<th>它是什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>《车车，出动啦！》</td>
+<td>18 页</td>
+<td>三次出动：被需要的急救车、没人喜欢的垃圾车、太大进不去的小云梯</td>
+</tr>
+<tr>
+<td>《晚安，车车》</td>
+<td>10 页</td>
+<td>睡前仪式书：逐页降音量，最后一页只剩一口气</td>
+</tr>
+<tr>
+<td>《有电电，没电电》</td>
+<td>17 页</td>
+<td>电池的因果游戏：装进去有电电、取出来没电电</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="sec-2">一、先写「耳朵能接住的东西」</h2>
+<p><strong>低龄壳（给 20 个月的耳朵）</strong></p>
+<ul>
+<li>每页 <strong>≤ 2 个短句</strong>；大量拟声词；</li>
+<li>同一个句式<strong>三遍重复</strong>——&quot;三次电话响了&quot;、&quot;擦擦擦&quot;三处；</li>
+<li>车名配颜色：白白的皮皮、长长的红小伸、蓝蓝的波波。</li>
+</ul>
+<p><strong>内核（给 3 岁以后的骨头）</strong></p>
+<ul>
+<li>每辆车都背着一个&quot;我不行&quot;的心结：皮皮太累、小伸太大、波波有味道；</li>
+<li>靠一次&quot;被需要&quot;解开；</li>
+<li>新角色不是被救的小孩，是<strong>最小的帮手</strong>——唯一能钻进窄巷的人。</li>
+</ul>
+<p><strong>来源分级</strong>（这是这份方法里最较真的一条）</p>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>属于哪一层</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>固定的睡前程序对孩子有帮助</td>
+<td><strong>权威共识</strong></td>
+</tr>
+<tr>
+<td>&quot;逐页降音量&quot;这个具体做法</td>
+<td><strong>我的操作化</strong></td>
+</tr>
+<tr>
+<td>&quot;读完就睡 / 治夜醒&quot;</td>
+<td><strong>不承诺</strong></td>
+</tr>
+</tbody>
+</table>
+<p>每份分镜脚本里，每条设定都标了来源等级——<strong>别把推测写成结论。</strong></p>
+<hr />
+<h2 id="sec-3">二、角色先定死，再画 45 页</h2>
+<p><img src="img/sheet.jpg" alt="角色表：四个角色，跨三本书一致" /></p>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>固定特征</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>皮皮（急救车）</td>
+<td>白底 + <strong>红腰带</strong> + 车头小红十字 + 车顶红蓝灯</td>
+</tr>
+<tr>
+<td>小伸（云梯消防车）</td>
+<td>通体<strong>朱红</strong> + 红白条纹云梯 + 梯头蓝色海浪标</td>
+</tr>
+<tr>
+<td>波波（垃圾清运车）</td>
+<td>整车<strong>蓝色</strong> + 灰色后斗与压缩机构</td>
+</tr>
+<tr>
+<td>小朋友</td>
+<td>粉色渔夫帽 + 藏蓝连体短袖 + 红鞋 + 浅绿水杯</td>
+</tr>
+</tbody>
+</table>
+<p><strong>两次纠错</strong>：</p>
+<ul>
+<li>皮皮腰带初版误用<strong>天蓝</strong> → 按原作改<strong>红色</strong>；</li>
+<li>波波初版设为<strong>绿色</strong> → 全库改<strong>蓝色</strong>；</li>
+<li>车脸不画卡通圆眼，改用车灯里一点<strong>暖光</strong>当&quot;在看你&quot;。</li>
+</ul>
+<hr />
+<h2 id="sec-4">三、画风迭代三次：越改越&quot;像车&quot;</h2>
+<p><img src="img/styles.jpg" alt="两种画风的对比：v1 卡通风 vs v2 贴近原作" /></p>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>风格</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1</td>
+<td>可爱卡通风</td>
+<td>孩子能看，但&quot;车&quot;不像车</td>
+</tr>
+<tr>
+<td>v2</td>
+<td>贴近原作画风</td>
+<td>更像，但离&quot;能认出真车&quot;还差</td>
+</tr>
+<tr>
+<td><strong>v3</strong></td>
+<td><strong>写实 CG 机械插画</strong></td>
+<td>正确透视、赛璐璐平涂、暖光车灯</td>
+</tr>
+</tbody>
+</table>
+<p><strong>原作用来参考，不作为临摹对象</strong>；角色与画面都由角色表 + 生图重新生成。</p>
+<hr />
+<h2 id="sec-5">四、排版是最后一道，也是能不能印出来的关键</h2>
+<ul>
+<li>成品规格 <strong>300 × 200 mm 横版</strong>；</li>
+<li>每页 HTML：一张整版图 + 一个 <code>.say</code> 文字块（2–3 行短句）；</li>
+<li>书末：角色对照页 + 「给爸爸妈妈的一页」（读法，<strong>不印进正文</strong>）；</li>
+<li><strong>HTML → Chrome 打印 → PDF</strong>，四份打印版已经生成；</li>
+<li>另外补了一层小屏自适应（手机也能看），打印样式不受影响。</li>
+</ul>
+<p><img src="img/spread-1.jpg" alt="示意页 1：早上，车库的门升起来了" /></p>
+<p><img src="img/spread-2.jpg" alt="示意页 2：洗车！泡泡！" /></p>
+<p><img src="img/spread-3.jpg" alt="示意页 3：夜里，车库门关上了" /></p>
+<hr />
+<h2 id="sec-6">五、踩过的 5 个坑</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>坑</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>图片文件名「丹丹」 vs 文字「蛋蛋」</td>
+<td><strong>2 张图挂掉了</strong>；已统一改名，4 个 HTML 全部重验：0 张坏图</td>
+</tr>
+<tr>
+<td>2</td>
+<td>《晚安车车》有两页&quot;全黑 / 只剩一点光&quot;</td>
+<td>判断：对小孩是<strong>恐怖不是安静</strong> → 删 2 页、重排</td>
+</tr>
+<tr>
+<td>3</td>
+<td>页数多不一定好</td>
+<td>《有电电》11 → 15 页（全加在他最爱的因果游戏上）；《晚安》10 → 8</td>
+</tr>
+<tr>
+<td>4</td>
+<td>图片角落有「AI生成」水印</td>
+<td><strong>保留</strong>（合规标识）；打印出来不影响阅读</td>
+</tr>
+<tr>
+<td>5</td>
+<td>&quot;权威&quot;和&quot;我的做法&quot;混在一起</td>
+<td>每份脚本标<strong>来源等级</strong>：权威 / 操作化 / 推测</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="sec-7">六、这套方法可以怎么复用</h2>
+<ol>
+<li>找一本孩子<strong>已经喜欢</strong>的书（有现成角色与节奏）；</li>
+<li>给每个角色一个&quot;我不行&quot;的心结；或找一个&quot;因为他小，所以轮到他&quot;的新角色；</li>
+<li>写 15 页分镜：每页 ≤2 句 + 一个画面，同一句式重复 3 次；</li>
+<li><strong>先做角色表，再做全部页面</strong>（颜色、车灯、车牌、衣服全部定死）；</li>
+<li>排版 → 打印 → &quot;给家长的读法&quot;另放一页；</li>
+<li>每做一个判断，标来源等级。</li>
+</ol>
+<p><strong>别做的三件事</strong>：不照抄原作画；不把&quot;讲道理&quot;塞进正文；不把同人当作品公开传播。</p>
+<hr />
+<h2 id="sec-8">七、边界（必须说清楚）</h2>
+<ul>
+<li>这是《镰田步的汽车总动员》的<strong>同人续写</strong>，家庭自用；</li>
+<li><strong>本页只做方法展示</strong>，只放 2 张示意页 + 角色表 + 画风对比，<strong>不提供整书下载</strong>、不售卖；</li>
+<li>图片保留「AI生成」标识；</li>
+<li>孩子的小名不出现在本页，示例页也避开了含名字的页。</li>
+</ul>
+</article>
+  </div>
+
+  <div class="foot">
+    <div><b>来源</b>：本项目 4 个目录、38 份文档合并压缩；原始过程文档在仓库 <code>_归档/</code>，结论已进正文。</div>
+    <div><b>为什么公开</b>：结项记录本身是能力证据——能写下"为什么停"比"继续硬撑"难。线上站的真实数据来自站点自身披露（2026-06-30 源数据检查、2026-07-10 内部复盘）。</div>
+    <div><b>未做</b>：<code>aicodingpricing.com</code> 源码不在本机，页面外露的运营数据尚未撤除（清单见仓库内文件，属内部事项）。</div>
+  </div>
+</div>
+
+<script>
+/* 主题 */
+(function () {
+  var saved = null;
+  try { saved = localStorage.getItem('station-theme'); } catch (e) {}
+  if (!saved) saved = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+})();
+document.getElementById('themeBtn').onclick = function () {
+  var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', cur);
+  try { localStorage.setItem('station-theme', cur); } catch (e) {}
+};
+
+/* 当前小节高亮 */
+(function () {
+  var links = [].slice.call(document.querySelectorAll('nav.toc a'));
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      links.forEach(function (a) { a.classList.remove('on'); });
+      var a = map[en.target.id];
+      if (a) a.classList.add('on');
+    });
+  }, { rootMargin: '-70px 0px -70% 0px' });
+  document.querySelectorAll('article h2,article h3').forEach(function (h) { obs.observe(h); });
+})();
+</script>
+</body>
+</html>
